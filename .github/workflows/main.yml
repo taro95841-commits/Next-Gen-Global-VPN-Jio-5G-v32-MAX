@@ -1,4 +1,4 @@
-name: Build NextGen AAA+ Global VPN v43 MAX APK
+name: Build NextGen AAA+ Global VPN v44 MAX APK
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
             exit 1
           fi
           PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-          echo "Building NextGen AAA+ Global VPN v43 MAX in: $PROJECT_DIR"
+          echo "Building NextGen AAA+ Global VPN v44 MAX in: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           echo "Total files in project: $(find . -type f | wc -l)"
           du -sh .
@@ -60,12 +60,12 @@ jobs:
             echo "ERROR: APK not generated!"
             exit 1
           fi
-          cp "$APK_PATH" "out_apk/NextGen-AAA-Global-VPN-v43-MAX.apk"
+          cp "$APK_PATH" "out_apk/NextGen-AAA-Global-VPN-v44-MAX.apk"
           ls -lh out_apk/
 
-      - name: Upload v43 MAX APK Artifact
+      - name: Upload v44 MAX APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NextGen-AAA-Global-VPN-v43-MAX-APK
+          name: NextGen-AAA-Global-VPN-v44-MAX-APK
           path: out_apk/*.apk
           retention-days: 30
