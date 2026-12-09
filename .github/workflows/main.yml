@@ -1,4 +1,4 @@
-name: Build Next-Gen Global VPN & Jio 5G v32 MAX APK
+name: Build NextGen Real-IP Global VPN v33 MAX APK
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
             exit 1
           fi
           PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-          echo "Building Next-Gen Global VPN v32 MAX in: $PROJECT_DIR"
+          echo "Building NextGen Real-IP Global VPN v33 MAX in: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           echo "Total files in project: $(find . -type f | wc -l)"
           du -sh .
@@ -60,12 +60,12 @@ jobs:
             echo "ERROR: APK not generated!"
             exit 1
           fi
-          cp "$APK_PATH" "out_apk/NextGen-Global-VPN-Jio5G-v32-MAX.apk"
+          cp "$APK_PATH" "out_apk/NextGen-RealIP-Global-VPN-v33-MAX.apk"
           ls -lh out_apk/
 
-      - name: Upload v32 MAX APK Artifact
+      - name: Upload v33 MAX APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NextGen-Global-VPN-Jio5G-v32-MAX-APK
+          name: NextGen-RealIP-Global-VPN-v33-MAX-APK
           path: out_apk/*.apk
           retention-days: 30
