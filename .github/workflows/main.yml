@@ -1,4 +1,4 @@
-name: Build 1.1.1.1 Turbo Speed VPN v46 MAX APK
+name: Build 1.1.1.1 Turbo WireGuard VPN v49 MAX APK
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
             exit 1
           fi
           PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-          echo "Building 1.1.1.1 Turbo Speed VPN v46 MAX in: $PROJECT_DIR"
+          echo "Building 1.1.1.1 Turbo WireGuard VPN v49 MAX in: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           echo "Total files in project: $(find . -type f | wc -l)"
           du -sh .
@@ -60,12 +60,12 @@ jobs:
             echo "ERROR: APK not generated!"
             exit 1
           fi
-          cp "$APK_PATH" "out_apk/1.1.1.1-Turbo-Speed-VPN-v46-MAX.apk"
+          cp "$APK_PATH" "out_apk/1.1.1.1-Turbo-WireGuard-VPN-v49-MAX.apk"
           ls -lh out_apk/
 
-      - name: Upload v46 MAX APK Artifact
+      - name: Upload v49 MAX APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 1.1.1.1-Turbo-Speed-VPN-v46-MAX-APK
+          name: 1.1.1.1-Turbo-WireGuard-VPN-v49-MAX-APK
           path: out_apk/*.apk
           retention-days: 30
