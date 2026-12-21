@@ -1,4 +1,4 @@
-name: Build 1.1.1.1 Turbo WireGuard Proxy v52 MAX APK
+name: Build 1.1.1.1 Turbo WireGuard 16T v54 MAX APK
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
             exit 1
           fi
           PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-          echo "Building 1.1.1.1 Turbo WireGuard + Proxy v52 MAX in: $PROJECT_DIR"
+          echo "Building 1.1.1.1 Turbo WireGuard 16T v54 MAX in: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           echo "Total files in project: $(find . -type f | wc -l)"
           du -sh .
@@ -60,12 +60,12 @@ jobs:
             echo "ERROR: APK not generated!"
             exit 1
           fi
-          cp "$APK_PATH" "out_apk/1.1.1.1-Turbo-WireGuard-Proxy-v52-MAX.apk"
+          cp "$APK_PATH" "out_apk/1.1.1.1-Turbo-WireGuard-16T-v54-MAX.apk"
           ls -lh out_apk/
 
-      - name: Upload v52 MAX APK Artifact
+      - name: Upload v54 MAX APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 1.1.1.1-Turbo-WireGuard-Proxy-v52-MAX-APK
+          name: 1.1.1.1-Turbo-WireGuard-16T-v54-MAX-APK
           path: out_apk/*.apk
           retention-days: 30
